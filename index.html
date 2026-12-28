@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área Financeira · Batista Baluarte · Desenho para aprovação</title>
+<style>
+:root{--verde:#0b3d2e;--verde2:#116149;--dourado:#c9a227;--dourado2:#e8c766;--fundo:#f6f3ea;--cartao:#fff;--texto:#1d2b24;--suave:#5c6b62;--linha:#e4ddca;--ok:#177245;--alerta:#b7791f;--ruim:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
+.topo{background:linear-gradient(160deg,var(--verde),var(--verde2));color:#fff;padding:18px 16px 14px;border-bottom:4px solid var(--dourado)}
+.topo .igreja{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--dourado2);font-weight:700}
+.topo h1{font-size:22px;margin:4px 0 2px}
+.topo p{font-size:13px;opacity:.9}
+.aviso-desenho{background:#fff4d6;border:1px solid var(--dourado);color:#6b5410;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 16px 0}
+main{max-width:520px;margin:0 auto;padding:14px 16px 96px}
+.tela h2{font-size:18px;margin:6px 0 4px}
+.sub{color:var(--suave);font-size:13px;margin-bottom:12px}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(11,61,46,.06)}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rotulo{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--suave);font-weight:700}
+.valor{font-size:22px;font-weight:800}
+.valor.entrada{color:var(--ok)}.valor.saida{color:var(--ruim)}.valor.saldo{color:var(--verde)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade .cartao{margin:0}
+.selo{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e9f4ee;color:var(--verde2);border:1px solid #bcd8c8}
+.selo.dourado{background:#fbf0cd;color:#7a5d08;border-color:var(--dourado2)}
+.selo.restrito{background:#fdecea;color:var(--ruim);border-color:#f3c2bd}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:15px;background:var(--verde);color:#fff;margin:10px 0}
+.btn.dourado{background:linear-gradient(160deg,var(--dourado2),var(--dourado));color:#3a2d02}
+.btn.claro{background:#fff;color:var(--verde);border:1.5px solid var(--verde2)}
+.btn.perigo{background:#fff;color:var(--ruim);border:1.5px solid #e5a49e}
+.btn:active{transform:scale(.99)}
+.menu-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:10px}
+.menu-item .icone{font-size:22px;width:40px;height:40px;display:grid;place-items:center;background:#eef5f0;border-radius:10px;flex:none}
+.menu-item b{display:block;font-size:15px}
+.menu-item small{color:var(--suave)}
+.menu-item .seta{margin-left:auto;color:var(--suave);font-size:18px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--linha);border-radius:10px;background:#fff}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.chip.ativo{background:var(--verde);color:#fff;border-color:var(--verde)}
+.item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--linha)}
+.item:last-child{border-bottom:0}
+.item .info{flex:1;min-width:0}
+.item b{font-size:14px}
+.item small{display:block;color:var(--suave);font-size:12px;margin-top:1px}
+.item .v{font-weight:800;white-space:nowrap}
+.v.pos{color:var(--ok)}.v.neg{color:var(--ruim)}
+.acoes{display:flex;gap:6px;margin-top:6px}
+.acoes button{border:1px solid var(--linha);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700}
+.barra{height:12px;background:#eee7d2;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verde2),var(--dourado));border-radius:999px}
+.faixas{display:flex;justify-content:space-between;font-size:11px;color:var(--suave)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--linha);text-align:left}
+td:last-child,th:last-child{text-align:right}
+nav.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+nav.abas button{background:none;border:0;font-size:11px;font-weight:700;color:var(--suave);padding:6px 8px;border-radius:10px}
+nav.abas button.ativo{color:var(--verde);background:#eef5f0}
+nav.abas .e{display:block;font-size:19px}
+.modal-fundo{position:fixed;inset:0;background:rgba(6,30,22,.55);display:grid;place-items:end center;z-index:20}
+.modal{background:#fff;border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:520px}
+.modal h3{margin-bottom:6px}
+.nota{font-size:12px;color:var(--suave);margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:var(--verde);color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="igreja">Comunidade Batista Baluarte</div>
+  <h1>💰 Área Financeira</h1>
+  <p>Desenho para aprovação · valores fictícios de exemplo</p>
+</header>
+<div class="aviso-desenho">⚠️ <b>Só desenho:</b> nada aqui é lançado de verdade. Toque nas telas para ver como ficaria e diga o que ajustar.</div>
+
+<main>
+<!-- 1 MENU -->
+<section class="tela" id="tela-menu">
+  <h2>Menu do aplicativo</h2>
+  <p class="sub">Como a área aparece para quem tem acesso. Membro comum e visitante não veem este botão.</p>
+  <button class="menu-item" data-ir="painel"><span class="icone">📣</span><span><b>Avisos</b><small>Recados da igreja</small></span><span class="seta">›</span></button>
+  <button class="menu-item" data-ir="painel"><span class="icone">📅</span><span><b>Eventos</b><small>Cultos e programações</small></span><span class="seta">›</span></button>
+  <button class="menu-item" data-ir="painel" style="border:2px solid var(--dourado)"><span class="icone">💰</span><span><b>Financeiro <span class="selo restrito">🔒 área restrita</span></b><small>Só você e quem você delegar</small></span><span class="seta">›</span></button>
+  <button class="menu-item" data-ir="painel"><span class="icone">🎮</span><span><b>Jogos</b><small>Quiz, Memória da Fé e mais</small></span><span class="seta">›</span></button>
+  <div class="cartao"><b>🔒 Área restrita</b><p class="nota">Quem não foi delegado por você não vê o botão, não abre a tela e não lê nenhum lançamento, nem dízimo, nem saída.</p></div>
+</section>
+
+<!-- 2 PAINEL -->
+<section class="tela" id="tela-painel" hidden>
+  <div class="linha"><h2>Painel do mês</h2><span class="selo dourado">exemplo</span></div>
+  <p class="sub">Visão rápida das duas congregações.</p>
+  <label for="mes">Mês</label>
+  <select id="mes"><option>Dezembro de 2026</option><option>Novembro de 2026</option><option>Outubro de 2026</option></select>
+  <div style="height:12px"></div>
+  <div class="grade">
+    <div class="cartao"><div class="rotulo">Entradas</div><div class="valor entrada">R$ 6.420</div><small class="nota">dízimos e ofertas</small></div>
+    <div class="cartao"><div class="rotulo">Saídas</div><div class="valor saida">R$ 4.980</div><small class="nota">despesas do mês</small></div>
+  </div>
+  <div style="height:10px"></div>
+  <div class="cartao linha"><span><span class="rotulo">Saldo do mês</span><div class="valor saldo">R$ 1.440</div></span><span class="selo">positivo</span></div>
+  <div class="cartao">
+    <div class="rotulo" style="margin-bottom:8px">Por congregação</div>
+    <table>
+      <tr><th></th><th>Entradas</th><th>Saídas</th><th>Saldo</th></tr>
+      <tr><td><b>Sede</b><br><small>Ouro Minas</small></td><td>R$ 3.980</td><td>R$ 3.150</td><td><b>R$ 830</b></td></tr>
+      <tr><td><b>Filial</b><br><small>Paulo VI</small></td><td>R$ 2.440</td><td>R$ 1.830</td><td><b>R$ 610</b></td></tr>
+      <tr><td><b>Total</b></td><td><b>R$ 6.420</b></td><td><b>R$ 4.980</b></td><td><b>R$ 1.440</b></td></tr>
+    </table>
+  </div>
+  <button class="btn dourado" data-ir="entrada">＋ Lançar entrada</button>
+  <button class="btn claro" data-ir="saida">－ Lançar saída</button>
+</section>
+
+<!-- 3 ENTRADA -->
+<section class="tela" id="tela-entrada" hidden>
+  <h2>Lançar entrada</h2>
+  <p class="sub">Dízimo, oferta e outras entradas.</p>
+  <div class="cartao">
+    <label>Tipo</label>
+    <div class="opcoes" data-grupo><button class="chip ativo">Dízimo</button><button class="chip">Oferta</button><button class="chip">Missões</button><button class="chip">Campanha</button><button class="chip">Outra</button></div>
+    <label for="e-valor">Valor (R$)</label><input id="e-valor" inputmode="decimal" value="250,00">
+    <label for="e-data">Data</label><input id="e-data" type="date" value="2026-12-27">
+    <label>Congregação</label>
+    <div class="opcoes" data-grupo><button class="chip ativo">Sede</button><button class="chip">Filial</button></div>
+    <label>Forma de recebimento</label>
+    <div class="opcoes" data-grupo><button class="chip">Dinheiro</button><button class="chip ativo">Pix</button><button class="chip">Cartão</button></div>
+    <label for="e-nome">Nome do dizimista <small>(opcional, só nesta área)</small></label><input id="e-nome" placeholder="Ex.: Maria de exemplo">
+    <label for="e-obs">Observação</label><textarea id="e-obs" rows="2" placeholder="Ex.: culto de domingo à noite"></textarea>
+    <button class="btn" data-salvar>Salvar entrada</button>
+    <p class="nota">O nome do dizimista nunca aparece para membros nem no relatório, salvo se você pedir.</p>
+  </div>
+</section>
+
+<!-- 4 SAIDA -->
+<section class="tela" id="tela-saida" hidden>
+  <h2>Lançar saída</h2>
+  <p class="sub">Despesas da igreja, com comprovante.</p>
+  <div class="cartao">
+    <label>Categoria</label>
+    <div class="opcoes" data-grupo><button class="chip ativo">Aluguel</button><button class="chip">Ajuda pastoral</button><button class="chip">Água</button><button class="chip">Luz</button><button class="chip">Manutenção</button><button class="chip">Obra social</button><button class="chip">Outra</button></div>
+    <label for="s-valor">Valor (R$)</label><input id="s-valor" inputmode="decimal" value="1.000,00">
+    <label for="s-data">Data</label><input id="s-data" type="date" value="2026-12-10">
+    <label>Congregação</label>
+    <div class="opcoes" data-grupo><button class="chip">Sede</button><button class="chip ativo">Filial</button></div>
+    <label>Comprovante em foto</label>
+    <button class="btn claro" data-salvar>📷 Fotografar ou anexar comprovante</button>
+    <label for="s-obs">Observação</label><textarea id="s-obs" rows="2" placeholder="Ex.: aluguel de dezembro, pago no dia 10"></textarea>
+    <button class="btn" data-salvar>Salvar saída</button>
+  </div>
+</section>
+
+<!-- 5 LISTA -->
+<section class="tela" id="tela-lista" hidden>
+  <h2>Lançamentos do mês</h2>
+  <p class="sub">Dezembro de 2026 · valores de exemplo</p>
+  <input type="search" placeholder="🔎 Buscar por nome, categoria ou observação" aria-label="Buscar lançamentos">
+  <div style="height:10px"></div>
+  <div class="opcoes" data-grupo><button class="chip ativo">Tudo</button><button class="chip">Sede</button><button class="chip">Filial</button><button class="chip">Entradas</button><button class="chip">Saídas</button></div>
+  <div style="height:12px"></div>
+  <div class="cartao" id="lista-itens"></div>
+</section>
+
+<!-- 6 PROJECAO -->
+<section class="tela" id="tela-projecao" hidden>
+  <h2>Resumo e projeção</h2>
+  <p class="sub">Para decidir com folga, Sede e Filial.</p>
+  <div class="cartao">
+    <div class="rotulo">Arrecadação média · últimos 6 meses</div>
+    <div class="valor saldo">R$ 6.180<span style="font-size:14px">/mês</span></div>
+    <p class="nota">Sede R$ 3.840 · Filial R$ 2.340 <span class="selo dourado">exemplo</span></p>
+  </div>
+  <div class="cartao">
+    <div class="linha"><b>Aluguel</b><span class="selo">saudável</span></div>
+    <p class="nota">R$ 1.000 de referência = <b>16% da arrecadação média</b>. Faixa saudável para igreja: até 20%. Entre 20% e 30% aperta. Acima de 30%, risco.</p>
+    <div class="barra"><i style="width:16%"></i></div>
+    <div class="faixas"><span>0%</span><span>20% saudável</span><span>30% limite</span><span>50%</span></div>
+  </div>
+  <div class="cartao">
+    <div class="rotulo" style="margin-bottom:8px">Limites que você definiu</div>
+    <table>
+      <tr><td>Ajuda pastoral</td><td>até <b>R$ 500</b></td></tr>
+      <tr><td>Obra social</td><td>uns <b>R$ 400</b></td></tr>
+      <tr><td>Manutenção</td><td>mínima, uns R$ 600</td></tr>
+      <tr><td>Aluguel de referência</td><td><b>R$ 1.000</b></td></tr>
+      <tr><td><b>Estrutura enxuta do mês</b></td><td><b>R$ 2.500</b></td></tr>
+    </table>
+    <p class="nota">Com arrecadação média de R$ 3.000, essa estrutura fecha com margem.</p>
+  </div>
+  <div class="cartao">
+    <div class="linha"><b>Reserva sugerida</b><span class="valor saldo" style="font-size:18px">R$ 2.000 a 3.000</span></div>
+    <p class="nota">2 a 3 meses de aluguel guardados, para o mês de arrecadação fraca não virar dívida.</p>
+    <div class="barra"><i style="width:45%"></i></div>
+    <p class="nota">Exemplo: R$ 1.350 guardados de R$ 3.000.</p>
+  </div>
+</section>
+
+<!-- 7 ACESSO -->
+<section class="tela" id="tela-acesso" hidden>
+  <h2>Quem tem acesso</h2>
+  <p class="sub">Só quem você delegar. Você concede e retira quando quiser.</p>
+  <div class="cartao">
+    <div class="item"><div class="info"><b>Junio Salatiel</b><small>Administrador principal</small></div><span class="selo dourado">tudo</span></div>
+    <div class="item"><div class="info"><b>Tesoureira de exemplo</b><small>lança e vê</small><div class="acoes"><button data-salvar>Editar papel</button><button data-confirmar="Retirar o acesso desta pessoa?">Retirar acesso</button></div></div><span class="selo">lançar · ver</span></div>
+    <div class="item"><div class="info"><b>Contador de exemplo</b><small>só consulta e relatório</small><div class="acoes"><button data-salvar>Editar papel</button><button data-confirmar="Retirar o acesso desta pessoa?">Retirar acesso</button></div></div><span class="selo">ver</span></div>
+  </div>
+  <div class="cartao">
+    <b>Conceder acesso</b>
+    <label for="a-pessoa">Pessoa já cadastrada no aplicativo</label>
+    <select id="a-pessoa"><option>Escolher pessoa…</option><option>Membro de exemplo 1</option><option>Membro de exemplo 2</option></select>
+    <label>Papel</label>
+    <div class="opcoes" data-grupo><button class="chip ativo">Lançar e ver</button><button class="chip">Só ver</button><button class="chip">Editar e excluir</button></div>
+    <button class="btn" data-salvar>Conceder acesso</button>
+    <p class="nota">Quem só vê não lança nem altera. Quem lança não exclui, salvo se você der o papel de editar.</p>
+  </div>
+</section>
+
+<!-- 8 RELATORIO -->
+<section class="tela" id="tela-relatorio" hidden>
+  <h2>Relatório do mês</h2>
+  <p class="sub">Prestação de contas · dezembro de 2026 · exemplo</p>
+  <div class="cartao">
+    <table>
+      <tr><th>Entradas</th><th>Valor</th></tr>
+      <tr><td>Dízimos</td><td>R$ 4.860</td></tr>
+      <tr><td>Ofertas</td><td>R$ 1.120</td></tr>
+      <tr><td>Missões e campanhas</td><td>R$ 440</td></tr>
+      <tr><td><b>Total de entradas</b></td><td><b>R$ 6.420</b></td></tr>
+      <tr><th>Saídas</th><th>Valor</th></tr>
+      <tr><td>Aluguel</td><td>R$ 2.000</td></tr>
+      <tr><td>Ajuda pastoral</td><td>R$ 500</td></tr>
+      <tr><td>Água, luz e manutenção</td><td>R$ 1.180</td></tr>
+      <tr><td>Obra social</td><td>R$ 400</td></tr>
+      <tr><td>Outras</td><td>R$ 900</td></tr>
+      <tr><td><b>Total de saídas</b></td><td><b>R$ 4.980</b></td></tr>
+      <tr><td><b>Saldo do mês</b></td><td><b>R$ 1.440</b></td></tr>
+    </table>
+    <p class="nota">Por congregação: Sede saldo R$ 830 · Filial saldo R$ 610.</p>
+  </div>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" style="width:auto"> Incluir nomes de dizimistas <small>(desligado por padrão)</small></label>
+  <button class="btn dourado" data-salvar>⬇ Exportar PDF</button>
+  <button class="btn claro" data-salvar>⬇ Exportar planilha</button>
+</section>
+</main>
+
+<nav class="abas" aria-label="Telas do desenho">
+  <button data-ir="menu"><span class="e">☰</span>Menu</button>
+  <button data-ir="painel" class="ativo"><span class="e">📊</span>Painel</button>
+  <button data-ir="lista"><span class="e">🧾</span>Lançamentos</button>
+  <button data-ir="projecao"><span class="e">📈</span>Projeção</button>
+  <button data-ir="acesso"><span class="e">🔒</span>Acesso</button>
+  <button data-ir="relatorio"><span class="e">📄</span>Relatório</button>
+</nav>
+
+<div class="modal-fundo" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <h3 id="modal-titulo">Confirmar</h3>
+    <p class="sub" id="modal-texto"></p>
+    <button class="btn perigo" id="modal-sim">Sim, confirmar</button>
+    <button class="btn claro" id="modal-nao">Cancelar</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+var lancamentos=[
+ {t:"Dízimo · Sede · Pix",d:"27/12/2026 · culto da noite",v:"+ R$ 250",c:"pos"},
+ {t:"Oferta · Filial · dinheiro",d:"27/12/2026 · culto da manhã",v:"+ R$ 180",c:"pos"},
+ {t:"Aluguel · Filial",d:"10/12/2026 · com comprovante 📷",v:"− R$ 1.000",c:"neg"},
+ {t:"Ajuda pastoral · Sede",d:"05/12/2026",v:"− R$ 500",c:"neg"},
+ {t:"Obra social · cestas",d:"15/12/2026 · com comprovante 📷",v:"− R$ 400",c:"neg"},
+ {t:"Luz · Sede",d:"18/12/2026 · com comprovante 📷",v:"− R$ 320",c:"neg"}
+];
+document.getElementById("lista-itens").innerHTML=lancamentos.map(function(l){
+ return '<div class="item"><div class="info"><b>'+l.t+'</b><small>'+l.d+'</small>'+
+ '<div class="acoes"><button data-salvar>✏️ Editar</button><button data-confirmar="Excluir este lançamento de exemplo?">🗑 Excluir</button></div></div>'+
+ '<span class="v '+l.c+'">'+l.v+'</span></div>';
+}).join("");
+
+function ir(nome){
+ document.querySelectorAll(".tela").forEach(function(s){s.hidden=s.id!=="tela-"+nome;});
+ document.querySelectorAll("nav.abas button").forEach(function(b){b.classList.toggle("ativo",b.dataset.ir===nome);});
+ window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+ var irBtn=e.target.closest("[data-ir]"); if(irBtn){ir(irBtn.dataset.ir);return;}
+ var chip=e.target.closest(".chip");
+ if(chip&&chip.parentElement.hasAttribute("data-grupo")){
+   chip.parentElement.querySelectorAll(".chip").forEach(function(c){c.classList.remove("ativo");});
+   chip.classList.add("ativo");return;
+ }
+ var conf=e.target.closest("[data-confirmar]");
+ if(conf){document.getElementById("modal-texto").textContent=conf.dataset.confirmar;
+   document.getElementById("modal").hidden=false;return;}
+ if(e.target.closest("[data-salvar]")){toast("Desenho: nada foi salvo de verdade.");}
+});
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.hidden=false;
+ clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true;},2600);}
+document.getElementById("modal-nao").onclick=function(){document.getElementById("modal").hidden=true;};
+document.getElementById("modal-sim").onclick=function(){document.getElementById("modal").hidden=true;toast("Desenho: ação só de exemplo.");};
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)this.hidden=true;});
+var inicial=(location.hash||"").replace("#","");
+ir(document.getElementById("tela-"+inicial)?inicial:"menu");
+</script>
+</body>
+</html>
